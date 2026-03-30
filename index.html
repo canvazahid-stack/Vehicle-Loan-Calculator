@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
@@ -233,23 +233,6 @@
       </div>
     </main>
 
-    <main class="card" id="scheduleCard" style="display: none;">
-      <h3 style="color: var(--primary); margin-bottom: 15px; font-size: 16px;">🗓️ Payment Schedule</h3>
-      <div class="table-container">
-        <table class="ui-table">
-          <thead>
-            <tr>
-              <th>Installment</th>
-              <th>Date</th>
-              <th style="text-align: right;">Amount</th>
-              <th style="text-align: center;">Status</th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-    </main>
-
     <footer style="text-align: center; color: var(--text-muted); font-size: 12px; margin-top: 10px;">Created by Md. Zahid Hasan, ACL</footer>
   </div>
 
@@ -366,37 +349,7 @@
       getEl('box-totalout').style.borderColor = d.totalOut > 0 ? '#fcd34d' : '#6ee7b7';
       totalOutEl.style.color = d.totalOut > 0 ? '#b45309' : '#047857';
 
-      renderUITable(d);
       saveState();
-    }
-
-    function renderUITable(d) {
-      if(!d.startVal) return;
-      const tbody = getEl('tableBody');
-      tbody.innerHTML = '';
-      let html = '';
-      const baseDate = new Date(d.startVal);
-
-      if(d.downPayment > 0) {
-        let status = d.paid >= d.downPayment ? 'Paid' : 'Unpaid';
-        let color = status === 'Paid' ? '#10b981' : '#ef4444';
-        html += `<tr><td>Down Payment</td><td>${formatDate(d.startVal)}</td><td style="text-align: right; font-weight:600;">${fmtRound(d.downPayment)}</td><td style="text-align: center; font-weight: bold; color: ${color};">${status}</td></tr>`;
-      }
-
-      for(let i=1; i<=d.numInst; i++) {
-        let pDate = new Date(baseDate);
-        pDate.setMonth(baseDate.getMonth() + (i-1));
-        
-        let status = 'Upcoming';
-        if(i <= d.paidInstCount) status = 'Paid';
-        else if(i <= d.monthsPassed) status = 'Unpaid';
-        
-        let color = status === 'Paid' ? '#10b981' : (status === 'Unpaid' ? '#ef4444' : '#f59e0b');
-        html += `<tr><td>Installment ${i}</td><td>${formatDate(pDate)}</td><td style="text-align: right; font-weight:600;">${fmtRound(d.emi)}</td><td style="text-align: center; font-weight: bold; color: ${color};">${status}</td></tr>`;
-      }
-      
-      tbody.innerHTML = html;
-      getEl('scheduleCard').style.display = 'block';
     }
 
     function generatePrintHTML() {
@@ -410,7 +363,7 @@
           
           <div style="position: relative; text-align: center; border-bottom: 2px solid #0b74e6; padding-bottom: 15px; margin-bottom: 20px; min-height: 80px;">
             <div style="position: absolute; left: 0; top: 50%; transform: translateY(-50%);">
-              <img src="ACL_Logo.png" alt="Logo" style="max-height: 80px; max-width: 150px; object-fit: contain;" onerror="this.style.display='none'" />
+              <img src="logo.png" alt="Logo" style="max-height: 80px; max-width: 150px; object-fit: contain;" onerror="this.style.display='none'" />
             </div>
             <div style="display: inline-block;">
               <div style="font-size: 26px; font-weight: 800; color: #0b74e6; letter-spacing: 0.5px; margin-bottom: 4px;">HYDER MOTORS</div>
@@ -488,7 +441,7 @@
         </div>
       `;
 
-      html += `<div style="text-align: right; font-size: 10px; color: #94a3b8; margin-top: 20px;">Printed on: ${formatDate(today)} ${today.toLocaleTimeString('en-BD')}</div>`;
+      html += `<div style="text-align: right; font-size: 10px; color: #94a3b8; margin-top: 80px;">Printed on: ${formatDate(today)} ${today.toLocaleTimeString('en-BD')}</div>`;
       html += `</div>`; 
       
       return html;
@@ -586,7 +539,6 @@
       getEl('interestRate').value = '12'; 
       document.querySelectorAll('.output-val').forEach(o => { o.innerText = '—'; o.style.color = ''; });
       getEl('futureWarning').style.display = 'none';
-      getEl('scheduleCard').style.display = 'none';
       getEl('box-pending').style.background = '#f8fbff'; getEl('box-pending').style.borderColor = 'var(--border-color)';
       getEl('box-totalout').style.background = '#f8fbff'; getEl('box-totalout').style.borderColor = 'var(--border-color)';
       clearErrors(); localStorage.removeItem('calcState');
